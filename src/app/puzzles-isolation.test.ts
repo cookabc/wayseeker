@@ -12,30 +12,30 @@ import { test } from 'node:test'
 const puzzlesDir = join(import.meta.dirname, '../../public/puzzles')
 
 const walk = (dir: string): string[] =>
-  readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
-    const full = join(dir, entry.name)
-    return entry.isDirectory() ? walk(full) : [full]
-  })
+    readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
+        const full = join(dir, entry.name)
+        return entry.isDirectory() ? walk(full) : [full]
+    })
 
 test('puzzles 区不引用主产品设计系统', () => {
-  const forbidden = [/globals\.css/, /\/_next\//, /theme-switch/, /archivo/i, /fragment-mono/i, /noto-serif/i]
-  const offenders: string[] = []
-  for (const file of walk(puzzlesDir)) {
-    if (!/\.(html|css|js|mjs)$/.test(file)) continue
-    const src = readFileSync(file, 'utf8')
-    for (const pattern of forbidden) {
-      if (pattern.test(src)) offenders.push(`${relative(process.cwd(), file)}: ${pattern}`)
+    const forbidden = [/globals\.css/, /\/_next\//, /theme-switch/, /archivo/i, /fragment-mono/i, /noto-serif/i]
+    const offenders: string[] = []
+    for (const file of walk(puzzlesDir)) {
+        if (!/\.(html|css|js|mjs)$/.test(file)) continue
+        const src = readFileSync(file, 'utf8')
+        for (const pattern of forbidden) {
+            if (pattern.test(src)) offenders.push(`${relative(process.cwd(), file)}: ${pattern}`)
+        }
     }
-  }
-  assert.deepEqual(offenders, [], `puzzles 区引用了主产品资产：${offenders.join(', ')}`)
+    assert.deepEqual(offenders, [], `puzzles 区引用了主产品资产：${offenders.join(', ')}`)
 })
 
 test('主产品源码不含指向 puzzles 的站内链接', () => {
-  const srcFiles = walk(join(import.meta.dirname, '..')).filter((f) => /\.(tsx|ts)$/.test(f))
-  const offenders: string[] = []
-  for (const file of srcFiles) {
-    const src = readFileSync(file, 'utf8')
-    if (/href=["'`{]*(\/puzzles)/.test(src)) offenders.push(relative(process.cwd(), file))
-  }
-  assert.deepEqual(offenders, [], `主产品源码含指向 /puzzles 的链接：${offenders.join(', ')}`)
+    const srcFiles = walk(join(import.meta.dirname, '..')).filter((f) => /\.(tsx|ts)$/.test(f))
+    const offenders: string[] = []
+    for (const file of srcFiles) {
+        const src = readFileSync(file, 'utf8')
+        if (/href=["'`{]*(\/puzzles)/.test(src)) offenders.push(relative(process.cwd(), file))
+    }
+    assert.deepEqual(offenders, [], `主产品源码含指向 /puzzles 的链接：${offenders.join(', ')}`)
 })
