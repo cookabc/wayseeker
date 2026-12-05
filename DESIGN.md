@@ -94,6 +94,10 @@ Two materials, one signal.
 - **Brass** (`brass`) marks hardware: label frames, drawer pulls, column letters, the visit button and keyboard focus on lacquer.
 - **Seal red** (`seal`) has exactly two jobs: striking a habit out, and the stamp/anchor on the prescription (plus the caution label and keyboard focus on paper). Never decorative fills.
 
+## Verification boundaries
+
+Evidence grades do not substitute for each other: implementation ≠ device verification ≠ real-user research. Known-unverified: physical iPhone/Android, actual VoiceOver, real Chinese IME combinations, real clipboard authorization, first-user research. Automated accessibility scans treat `incomplete` items as unverified — never claim whole-site WCAG compliance from them.
+
 Dark mode keeps the same materials at night: paper becomes deep green-black, the seal brightens to `#e66a4e` for contrast. All text pairs meet WCAG AA (body ≥ 4.5:1; measured in the build).
 
 ## Typography

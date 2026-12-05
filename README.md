@@ -46,7 +46,6 @@ All styles live in `src/app/globals.css`: tokens for the four materials (rice pa
 | --- | --- | --- |
 | [DESIGN.md](DESIGN.md) | [DESIGN.zh-CN.md](DESIGN.zh-CN.md) | Visual system: colour, type, layout, components |
 | [PRODUCT.md](PRODUCT.md) | [PRODUCT.zh-CN.md](PRODUCT.zh-CN.md) | Users, positioning, principles, accessibility |
-| [docs/design-constraints.md](docs/design-constraints.md) | — | Constraints that still hold: layout boundaries, theme, language, and what counts as verified |
 
 ## Preview pipeline
 

@@ -6,7 +6,7 @@ import { test } from 'node:test'
    它们描述的是某一次评审发现了什么，改完即为过期，读者会被旧结论误导。 */
 test('docs holds only the living documents', () => {
     const files = readdirSync('docs').filter((name) => name.endsWith('.md'))
-    assert.deepEqual(files, ['design-constraints.md'])
+    assert.deepEqual(files, [], '验收记录不进 docs/；约束判语在 DESIGN.md 的 Verification boundaries')
 })
 
 test('no process records are left behind', () => {
@@ -25,10 +25,10 @@ test('every document referenced from the README exists', () => {
     }
 })
 
-test('the constraints doc states the unverified boundaries instead of claiming them', () => {
-    const text = readFileSync('docs/design-constraints.md', 'utf8')
-    for (const boundary of ['VoiceOver', '输入法', 'WCAG', '未验证']) {
-        assert.ok(text.includes(boundary), `约束文档要说清 ${boundary} 的边界`)
+test('DESIGN.md states the unverified boundaries instead of claiming them', () => {
+    const text = readFileSync('DESIGN.md', 'utf8')
+    for (const boundary of ['VoiceOver', 'WCAG', 'unverified', 'incomplete']) {
+        assert.ok(text.includes(boundary), `DESIGN.md 要说清 ${boundary} 的边界`)
     }
-    assert.doesNotMatch(text, /全部(?:体验)?已验证|整站(?:符合|通过)\s*WCAG\s*合规/)
+    assert.doesNotMatch(text, /all (?:experiences )?verified|whole-site WCAG compliant/i)
 })
